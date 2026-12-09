@@ -1,0 +1,46 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>hi, i'm buffer</title>
+<link rel="icon" href="icons/buffer.png">
+<link rel="stylesheet" href="options.css">
+<style>
+  .wrap{max-width:900px}
+  .hello{padding:26px 30px 30px}
+  .hello h2{font-size:34px;margin-bottom:6px}
+  .lead{font-size:16px;color:#1d1020;max-width:560px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+  .f{border:2px solid #000;background:#fff;box-shadow:4px 4px 0 #000;padding:10px 12px 12px;display:flex;gap:10px;align-items:center;transition:transform .15s}
+  .f:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+  .f img{width:64px;height:64px;object-fit:contain;flex:none}
+  .f b{display:block;font-size:13px}
+  .f span{font-size:12px;color:#6a566c;line-height:1.35}
+  .pin{display:flex;align-items:center;gap:14px;border:2px dashed #000;background:#fff6c7;padding:12px 16px;margin:6px 0 22px}
+  .pin kbd{border:2px solid #000;background:#fff;padding:0 6px;box-shadow:2px 2px 0 #000;font-weight:bold}
+  .goto{display:flex;gap:12px;flex-wrap:wrap}
+  .goto a{display:inline-block;text-decoration:none;font:bold 15px "Courier New",monospace;color:#fff;background:#d43fd4;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:10px 22px}
+  .goto a.alt{background:#fff;color:#1d1020}
+  .goto a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #000}
+  @media (max-width:760px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+<div class="wrap">
+  <div class="card">
+    <img class="hang" src="art/hang.webp" alt="">
+    <header><h1>buffer <span>moved in</span></h1><small>everything stays on ur pc. nothing here is sent anywhere.</small></header>
+    <div class="hello">
+      <h2>hi, i'm buffer :3</h2>
+      <p class="lead">i live in ur browser now. i say no to cookie banners, put lazy tabs to sleep, find where images come from and clean up after u. most of it just works, no setup.</p>
+      <div class="grid">
+        <div class="f"><img src="art/s-sweep.webp" alt=""><div><b>popup sweeper</b><span>cookie banners get "reject all". always.</span></div></div>
+        <div class="f"><img src="icons/pose-nap.png" alt=""><div><b>tab nap</b><span>tabs u forgot about go to sleep + free up ram.</span></div></div>
+        <div class="f"><img src="art/s-img.webp" alt=""><div><b>image search</b><span>drag any image onto me. i find the source.</span></div></div>
+        <div class="f"><img src="art/s-clean.webp" alt=""><div><b>cleaners</b><span>wipe a site when u leave it, or everything at once.</span></div></div>
+        <div class="f"><img src="art/s-eat.webp" alt=""><div><b>page eater</b><span>i eat ads + annoying stuff off any page.</span></div></div>
+        <div class="f"><img src="art/s-fx.webp" alt=""><div><b>cursor fx</b><span>sparkles, hearts, POW! zero use. worth it.</span></div></div>
+      </div>
+      <div class="pin"><img src="icons/buffer.png" alt="" width="40"><p style="margin:0">pin me so u can reach me: press the 🧩 puzzle piece in ur toolbar, then the 📌 next to <b>buffer</b>.</p></div>
+      <p style="font-size:12px;color:#6a566c;max-width:640px">designed by the chronic wi-fi team with the help of claude (an ai). the art is ai-generated for now: zero budget, no artist on the team. soon: send in ur own buffer fan art and it replaces the generated pics.</p>
+      <div class="goto"><a href="options.html">⚙ open settings</a><a class="alt" href="options.html#about">privacy: what i (don't) collect</a></div>
+    </div>
+  </div>
+</div>
+<script src="welcome.js"></script>

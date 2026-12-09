@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- mini screen for the cursor fx demo in settings. runs the real cursor.js, so it shows whatever trail/click is picked. -->
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;cursor:none;background:#1b1420;font:12px "Courier New",monospace}
+  .site{position:absolute;inset:0;padding:18px 22px;display:grid;grid-template-columns:1fr 120px;gap:14px}
+  .bar{grid-column:1/-1;height:16px;background:#2c2233;border-radius:3px;display:flex;gap:8px;align-items:center;padding:0 8px}
+  .bar i{width:40px;height:6px;background:#4a3d52;border-radius:3px}
+  .col{display:flex;flex-direction:column;gap:10px}
+  .b{background:#2c2233;border-radius:4px}
+  .t{height:8px;background:#3d3145;border-radius:3px}
+  #me{position:fixed;left:0;top:0;width:18px;height:18px;z-index:2147483647;pointer-events:none;transition:transform .08s}
+  #me.down{transform:scale(.8)}
+  #lbl{position:fixed;left:10px;bottom:8px;color:#ffe14d;font:bold 11px "Courier New",monospace;background:#000a;padding:2px 8px;border:1px solid #ffe14d;z-index:2147483647}
+</style>
+<div class="site">
+  <div class="bar"><i></i><i></i><i></i></div>
+  <div class="col"><div class="b" style="height:70px"></div><div class="t" style="width:80%"></div><div class="t" style="width:60%"></div><div class="t" style="width:70%"></div><div class="b" style="height:40px"></div></div>
+  <div class="col"><div class="b" style="height:50px"></div><div class="b" style="height:50px"></div></div>
+</div>
+<svg id="me" viewBox="0 0 18 18"><path d="M2 1 L2 15 L6 11 L9 17 L11 16 L8 10 L14 10 Z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg>
+<div id="lbl"></div>
+<script src="demo-fx-pre.js"></script>
+<script src="features/cursor.js"></script>
+<script src="demo-fx.js"></script>

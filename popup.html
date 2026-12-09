@@ -1,0 +1,142 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+<header><img src="icons/buffer.png" alt=""><div><b>buffer</b><small>ur little helper from chronic wi-fi</small></div><button id="gear" class="gear" title="all settings"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#d43fd4" stroke="#000" stroke-width="1.6" stroke-linejoin="round" d="M10 2h4l.6 2.6 1.9.8 2.3-1.4 2.8 2.8-1.4 2.3.8 1.9L22 10v4l-2.6.6-.8 1.9 1.4 2.3-2.8 2.8-2.3-1.4-1.9.8L14 22h-4l-.6-2.6-1.9-.8-2.3 1.4-2.8-2.8 1.4-2.3-.8-1.9L2 14v-4l2.6-.6.8-1.9L4 5.2 6.8 2.4l2.3 1.4 1.9-.8z"/><circle cx="12" cy="12" r="3.6" fill="#ffe14d" stroke="#000" stroke-width="1.6"/></svg></button></header>
+<button id="snitch" class="snitch" title="trackers this page loaded"><img src="art/s-snitch.webp" alt=""><span>checking for snitches...</span></button>
+<ul id="snitchlist" class="snitchlist" hidden></ul>
+
+<details class="box" data-id="ig">
+  <summary><img src="art/s-ig.webp" alt=""><span><b>instagram controls</b><small>real progress bar on insta vids</small></span><i class="state" data-for="igcontrols"></i></summary>
+  <div class="in">
+    <label class="row"><input type="checkbox" id="igcontrols"> on</label>
+  </div>
+</details>
+
+<details class="box" data-id="fx">
+  <summary><img src="art/s-fx.webp" alt=""><span><b>cursor fx</b><small>trails + click effects on every site</small></span><i class="state" data-for="fx"></i></summary>
+  <div class="in fx">
+    <b>trail</b>
+    <div class="chips" data-k="trail">
+      <button data-v="off">off</button><button data-v="sparkles">✦ sparkles</button><button data-v="hearts">♥ hearts</button><button data-v="stars">★ stars</button><button data-v="pixels">▪ pixels</button><button data-v="comet">● comet</button><button data-v="bubbles">○ bubbles</button><button data-v="matrix">01 matrix</button><button data-v="snow">❄ snow</button><button data-v="fire">🔥 fire</button>
+    </div>
+    <b>click</b>
+    <div class="chips" data-k="click">
+      <button data-v="off">off</button><button data-v="words">xD words</button><button data-v="comic">POW!</button><button data-v="ripple">◎ ripple</button><button data-v="confetti">🎉 confetti</button><button data-v="hearts">💕 hearts</button><button data-v="boom">💥 boom</button>
+    </div>
+    <p class="try">wiggle ur mouse + click here to try it</p>
+  </div>
+</details>
+
+<details class="box" data-id="eat">
+  <summary><img src="art/s-eat.webp" alt=""><span><b>page eater</b><small>buffer eats annoying stuff off any page</small></span></summary>
+  <div class="in">
+    <button id="eat" class="go">feed buffer this page</button>
+  </div>
+</details>
+
+<details class="box" data-id="sweep">
+  <summary><img src="art/s-sweep.webp" alt=""><span><b>popup sweeper <em class="wip" title="still being worked on. might miss stuff or act weird on some sites">wip</em></b><small>cookie banners + newsletter popups, gone</small></span><i class="state" data-for="sweep"></i></summary>
+  <div class="in">
+    <label class="row"><input type="checkbox" id="sweep"> on</label>
+    <small class="stat" id="sweptN"></small>
+  </div>
+</details>
+
+<details class="box" data-id="img">
+  <summary><img src="art/s-img.webp" alt=""><span><b>image search</b><small>find where a pic came from</small></span></summary>
+  <div class="in fx">
+    <b>search on</b>
+    <div class="chips" data-k="imgEngine"><button data-v="google">google</button><button data-v="sauce">saucenao</button><button data-v="both">both</button></div>
+    <button class="go" id="imgPaste">🔍 search copied image</button>
+    <button class="go" id="imgCrop">✂ crop something + search</button>
+    <label class="row"><input type="checkbox" id="imgDrag"> drop zone when dragging a pic</label>
+  </div>
+</details>
+
+<details class="box" data-id="nap">
+  <summary><img src="icons/pose-nap.png" alt=""><span><b>tab nap</b><small>old tabs fall asleep, ur ram says thx</small></span><i class="state" data-for="nap"></i></summary>
+  <div class="in">
+    <label class="row"><input type="checkbox" id="nap"> on</label>
+    <label class="row num">nap after <input type="number" id="napMin" min="1" max="1440"> min untouched</label>
+    <button class="go" id="napNow">💤 nap all other tabs now</button>
+  </div>
+</details>
+
+<details class="box" data-id="clean">
+  <summary><img src="art/s-clean.webp" alt=""><span><b>cleaners</b><small>wipe sites when u leave + deep clean</small></span><i class="state" data-for="leave"></i></summary>
+  <div class="in fx">
+    <b>leave cleaner</b>
+    <div class="chips" data-k="leave"><button data-v="off">off</button><button data-v="auto">auto</button><button data-v="current">current</button></div>
+    <small class="hint" id="leaveHint"></small>
+    <button class="go" id="cleanNow">🧽 close + clean this site</button>
+    <div id="keepBox"><b>keep list</b> <small>(never wiped)</small>
+      <ul id="keep" class="keep"></ul>
+      <button class="mini" id="keepAdd">+ keep this site</button></div>
+    <b class="sep">deep clean</b>
+    <div class="qc"><select id="qcRange"><option value="hour">last hour</option><option value="day">today</option><option value="week">this week</option><option value="month">this month</option><option value="all" selected>everything</option></select></div>
+    <ul class="dc" id="dc">
+      <li><label><input type="checkbox" data-k="history" checked> browsing history</label></li>
+      <li><label><input type="checkbox" data-k="downloads" checked> download list <small>(files stay on ur pc)</small></label></li>
+      <li><label><input type="checkbox" data-k="cache" checked> cached files + images</label></li>
+      <li><label><input type="checkbox" data-k="cacheStorage" checked> offline site caches</label></li>
+      <li><label><input type="checkbox" data-k="formData" checked> autofill form text</label></li>
+      <li><label><input type="checkbox" data-k="serviceWorkers" checked> background site workers</label></li>
+      <li><label><input type="checkbox" data-k="fileSystems" checked> site file storage</label></li>
+      <li><label><input type="checkbox" data-k="webSQL" checked> old site databases</label></li>
+      <li class="out"><label><input type="checkbox" data-k="cookies"> cookies <em>logs u out</em></label></li>
+      <li class="out"><label><input type="checkbox" data-k="localStorage"> site storage <em>logs u out</em></label></li>
+      <li class="out"><label><input type="checkbox" data-k="indexedDB"> site databases <em>logs u out</em></label></li>
+      <li class="out"><label><input type="checkbox" data-k="passwords"> saved passwords <em>gone 4ever</em></label></li>
+    </ul>
+    <button class="go" id="qcGo">🧼 deep clean</button>
+    <div class="report" id="dcReport" hidden></div>
+  </div>
+</details>
+
+<details class="box" data-id="fp">
+  <summary><img src="art/s-fp.webp" alt=""><span><b>bodyguard</b><small>privacy shields: no tracking, no leaks, no fakes</small></span><i class="state" data-for="guard"></i></summary>
+  <div class="in guard">
+    <label class="row"><input type="checkbox" id="fp"> fingerprint scrambler <em class="wip" title="still being worked on">wip</em></label>
+    <label class="row"><input type="checkbox" id="linkClean"> link cleaner</label>
+    <label class="row"><input type="checkbox" id="refTrim"> referrer trimming</label>
+    <label class="row"><input type="checkbox" id="webrtc"> webrtc leak block</label>
+    <label class="row"><input type="checkbox" id="phish"> phishing guard</label>
+    <label class="row"><input type="checkbox" id="dlCheck"> download check</label>
+    <label class="row"><input type="checkbox" id="peek"> link peek</label>
+    <label class="row skip"><input type="checkbox" id="fpHere"> skip this site <small>(bodyguard takes a break here)</small></label>
+  </div>
+</details>
+
+
+<details class="box" data-id="shot">
+  <summary><img src="art/s-shot.webp" alt=""><span><b>full page screenshot</b><small>the whole page as one picture</small></span></summary>
+  <div class="in">
+    <button class="go" id="shotCopy">📋 screenshot + copy</button>
+    <button class="go" id="shotSave">⬇ screenshot + download</button>
+    <small id="shotMsg"></small>
+  </div>
+</details>
+
+<details class="box" data-id="phone">
+  <summary><img src="art/s-phone.webp" alt=""><span><b>send to phone</b><small>scan, and this page opens on ur phone</small></span></summary>
+  <div class="in qrbox">
+    <canvas id="qr" width="10" height="10"></canvas>
+    <small id="qrMsg"></small>
+  </div>
+</details>
+
+<details class="box" data-id="grab">
+  <summary><img src="art/s-grab.webp" alt=""><span><b>media grabber</b><small>every pic + video on this page, in one grid</small></span></summary>
+  <div class="in">
+    <button class="go" id="grabGo">🧲 grab this page</button>
+    <small id="grabMsg"></small>
+  </div>
+</details>
+
+
+<div class="approves"><b>buffer approves</b><small>other extensions we use + love. not ours, go show them some love:</small>
+  <a href="https://ublockorigin.com/" target="_blank">uBlock Origin</a> · <a href="https://returnyoutubedislike.com/" target="_blank">Return YouTube Dislike</a> · <a href="https://chromewebstore.google.com/detail/volume-master/jghecgabfgfdldnmbfkhmffcabddioke" target="_blank">Volume Master</a> · <a href="https://darkreader.org/" target="_blank">Dark Reader</a></div>
+
+<script src="features/qr.js"></script>
+<script src="popup.js"></script>
+<script src="features/cursor.js"></script>

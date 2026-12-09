@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>💤 sleeping</title>
+<link rel="icon" href="icons/pose-nap.png">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#2a1b4d}
+  body{font:14px "Courier New",monospace;color:#fff}
+  /* the picture always covers the window; everything on it is placed in % so it sticks to the right spot */
+  .scene{position:fixed;left:50%;top:50%;width:max(100vw,183.3vh);height:max(54.55vw,100vh);transform:translate(-50%,-50%)}
+  .art{position:absolute;inset:0;background:url(art/bg-nap.webp) center/100% 100% no-repeat;image-rendering:pixelated;animation:drift 40s ease-in-out infinite alternate}
+  @keyframes drift{to{transform:scale(1.045) translate(-0.6%,0.4%)}}
+  .tw{position:absolute;width:3px;height:3px;background:#fff;box-shadow:0 0 6px 1px #fff;opacity:0;animation:tw var(--d) ease-in-out infinite var(--w)}
+  .tw.x{width:2px;height:2px}
+  @keyframes tw{0%,100%{opacity:0}50%{opacity:.95}}
+  .z{position:absolute;left:22.5%;top:21%;font:bold clamp(16px,2.2vw,30px) "Courier New",monospace;color:#fff;text-shadow:0 0 8px #d43fd4,2px 2px 0 #3b1a6a;opacity:0;animation:zz 4.5s ease-out infinite}
+  .z:nth-of-type(2){animation-delay:1.5s;font-size:clamp(20px,2.8vw,38px)}
+  .z:nth-of-type(3){animation-delay:3s;font-size:clamp(24px,3.4vw,46px)}
+  @keyframes zz{0%{opacity:0;transform:translate(0,0) rotate(-8deg)}15%{opacity:1}100%{opacity:0;transform:translate(-4vw,-12vh) rotate(10deg)}}
+  /* bottom: page name + wake button */
+  .shade{position:fixed;left:0;right:0;bottom:0;height:34vh;background:linear-gradient(#0000,#1a0f33cc);pointer-events:none}
+  .ui{position:fixed;left:0;right:0;bottom:7vh;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+  .ui p{margin:0;max-width:80vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e9dcff;text-shadow:0 1px 4px #000a;font-size:13px}
+  .ui p b{display:block;font:22px Impact,sans-serif;letter-spacing:2px;color:#fff;text-shadow:2px 2px 0 #3b1a6a,0 0 14px #d43fd4aa;margin-bottom:2px}
+  button{font:bold 16px "Courier New",monospace;color:#fff;background:#d43fd4;border:2px solid #fff;border-radius:999px;padding:10px 34px;cursor:pointer;box-shadow:0 0 0 4px #d43fd455,0 6px 20px #0006;transition:transform .15s,box-shadow .15s}
+  button:hover{transform:translateY(-2px);box-shadow:0 0 0 6px #d43fd466,0 10px 26px #0007}
+  button:focus-visible{outline:2px dashed #fff;outline-offset:5px}
+  @media (prefers-reduced-motion:reduce){.art,.tw,.z{animation:none}.z{opacity:.8}}
+</style>
+<div class="scene" id="scene">
+  <div class="art"></div>
+  <span class="z">z</span><span class="z">z</span><span class="z">Z</span>
+</div>
+<div class="shade"></div>
+<div class="ui">
+  <p><b>shhh... napping</b><span id="t"></span></p>
+  <button id="wake">wake up</button>
+</div>
+<script src="sleep.js"></script>

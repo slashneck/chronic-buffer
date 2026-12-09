@@ -1,0 +1,15 @@
+# only ship what the extension needs. everything else stays local.
+/*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/manifest.json
+!/*.js
+!/*.html
+!/*.css
+!/features/
+!/icons/
+!/art/
+!/docs/
+/art/src/
+/icons/buffer-src.png

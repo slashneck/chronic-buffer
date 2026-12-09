@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>buffer is searching...</title>
+<link rel="icon" href="icons/buffer.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;font:14px "Courier New",monospace;color:#1d1020;
+    background:linear-gradient(#120a18aa,#120a18cc),url(art/bg-room.webp) center/cover fixed}
+  .card{position:relative;width:min(420px,90vw);background:#fff7fe;border:3px solid #000;box-shadow:8px 8px 0 #000;text-align:center}
+  .card header{background:#d43fd4;border-bottom:3px solid #000;padding:10px;font:24px Impact,sans-serif;letter-spacing:1px;color:#ffe14d;text-shadow:2px 2px 0 #000}
+  .card header span{color:#fff}
+  .body{padding:18px 20px 22px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .stage{position:relative;width:200px;height:170px}
+  .cat{position:absolute;left:0;bottom:0;width:150px;animation:sniff 1.4s ease-in-out infinite;transform-origin:50% 100%}
+  @keyframes sniff{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg) translateY(-3px)}}
+  .pic{position:absolute;right:0;top:14px;width:84px;height:84px;object-fit:cover;border:3px solid #000;box-shadow:4px 4px 0 #000;transform:rotate(5deg);background:#eee}
+  .pic[hidden]{display:none}
+  .dots i{display:inline-block;width:8px;height:8px;margin:0 3px;background:#d43fd4;border:2px solid #000;animation:dot 1s infinite}
+  .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+  @keyframes dot{0%,100%{transform:translateY(0)}40%{transform:translateY(-7px)}}
+  #msg{margin:0;font-weight:bold}
+  small{color:#8a6a8a}
+</style>
+<div class="card">
+  <header>buffer <span>sniffs</span></header>
+  <div class="body">
+    <div class="stage"><img class="cat" src="art/s-img.webp" alt=""><img class="pic" id="pic" alt="" hidden></div>
+    <div class="dots"><i></i><i></i><i></i></div>
+    <p id="msg">sniffing out where this came from...</p>
+    <small>only this picture goes to the search engine. nothing else.</small>
+  </div>
+</div>
+<script src="search.js"></script>

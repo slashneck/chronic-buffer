@@ -1,0 +1,5 @@
+html:not(.buf-off) video.buf-v{position:relative;z-index:2}
+html:not(.buf-off) .buf-pass{pointer-events:none!important}
+/* no browser volume/mute: instagram's own sound button does that. leave room on the right so the bar doesn't run under it */
+video.buf-v::-webkit-media-controls-mute-button,video.buf-v::-webkit-media-controls-volume-slider,video.buf-v::-webkit-media-controls-volume-control-container{display:none!important}
+video.buf-v::-webkit-media-controls-panel{padding-right:64px!important}

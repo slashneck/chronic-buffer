@@ -1,0 +1,297 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>buffer settings</title>
+<link rel="icon" href="icons/icon32.png">
+<link rel="stylesheet" href="options.css">
+<body data-tab="sweep">
+<div class="wrap">
+  <div class="card">
+    <img class="hang" src="art/hang.webp" alt="">
+    <header><img class="hdcat" src="art/s-settings.webp" alt=""><h1>buffer <span>settings</span></h1><small>everything stays on ur pc. nothing here is sent anywhere.</small></header>
+    <div class="cols">
+      <nav id="nav">
+        <button data-tab="sweep"><img src="art/s-sweep.webp" alt="">popup sweeper</button>
+        <button data-tab="img"><img src="art/s-img.webp" alt="">image search</button>
+        <button data-tab="nap"><img src="art/s-nap.webp" alt="">tab nap</button>
+        <button data-tab="clean"><img src="art/s-clean.webp" alt="">cleaners</button>
+        <button data-tab="fp"><img src="art/s-fp.webp" alt="">bodyguard</button>
+        <button data-tab="shot"><img src="art/s-shot.webp" alt="">screenshot</button>
+        <button data-tab="phone"><img src="art/s-phone.webp" alt="">send to phone</button>
+        <button data-tab="grab"><img src="art/s-grab.webp" alt="">media grabber</button>
+        <button data-tab="fx"><img src="art/s-fx.webp" alt="">cursor fx</button>
+        <button data-tab="ig"><img src="art/s-ig.webp" alt="">instagram</button>
+        <button data-tab="eat"><img src="art/s-eat.webp" alt="">page eater</button>
+        <button data-tab="snitch"><img src="art/s-snitch.webp" alt="">tracker snitch</button>
+        <button data-tab="keys"><img src="art/s-keys.webp" alt="">shortcuts</button>
+        <button data-tab="stats"><img src="art/s-stats.webp" alt="">stats</button>
+        <button data-tab="about"><img src="art/s-about.webp" alt="">about</button>
+      </nav>
+
+      <main>
+        <section data-tab="sweep">
+          <h2>popup sweeper <em class="wip">wip</em></h2>
+          <label class="sw"><input type="checkbox" data-k="sweep"><i></i>on</label>
+          <p>cookie banners get <b>reject all</b> / <b>only necessary</b>. never accept. no reject button? the banner gets deleted instead. newsletter popups get deleted too. stuff u just opened urself stays.</p>
+          <p class="big"><b id="st-swept">0</b> popups swept so far</p>
+        </section>
+
+        <section data-tab="img">
+          <h2>image search</h2>
+          <h3>search on</h3>
+          <div class="chips" data-k="imgEngine"><button data-v="google">google</button><button data-v="sauce">saucenao</button><button data-v="both">both</button></div>
+          <label class="sw"><input type="checkbox" data-k="imgDrag"><i></i>drop zone when dragging a picture</label>
+          <p>4 ways in: <b>right-click</b> any image · <b>drag</b> it onto the drop zone · copy it + <b>search copied image</b> in the popup · <b>crop</b> anything with the shortcut. saucenao finds the real artist of art, google knows everything else. cropped pics only live until the search opens.</p>
+        </section>
+
+        <section data-tab="nap">
+          <h2>tab nap</h2>
+          <label class="sw"><input type="checkbox" data-k="nap"><i></i>on</label>
+          <label class="row">nap after <input type="number" data-k="napMin" min="1" max="1440"> min untouched</label>
+          <h3>never nap these sites</h3>
+          <div class="list" data-k="napSkip" data-ph="e.g. music.youtube.com"></div>
+          <p>the timer starts when u leave a tab. tabs playing sound and pinned tabs never sleep. napping swaps the page for buffer's tiny sleep page, which frees its memory.</p>
+        </section>
+
+        <section data-tab="clean">
+          <h2>cleaners</h2>
+          <h3>leave cleaner</h3>
+          <div class="chips" data-k="leave"><button data-v="off">off</button><button data-v="auto">auto</button><button data-v="current">current</button></div>
+          <p id="leaveHint"></p>
+          <h3>keep list <small>never wiped, stays logged in</small></h3>
+          <div class="list" data-k="keep" data-ph="e.g. youtube.com"></div>
+          <h3>deep clean</h3>
+          <div class="dc">
+            <select id="dcRange"><option value="hour">last hour</option><option value="day">today</option><option value="week">this week</option><option value="month">this month</option><option value="all" selected>everything</option></select>
+            <div class="ticks" id="dcTicks"></div>
+            <button class="go" id="dcGo">🧼 deep clean now</button>
+            <div class="report" id="dcReport" hidden></div>
+          </div>
+        </section>
+
+        <section data-tab="fp">
+          <h2>bodyguard</h2>
+          <p>buffer's bodyguard watches ur back while u browse. websites don't just show u stuff, they also study u: who sent u, where u came from, what ur pc looks like, which links u click. most of it happens quietly in the background and u never agreed to any of it. the bodyguard cuts that off at the source, and on top of that it keeps an eye out for fake login pages and sketchy downloads before they can hurt u.</p>
+          <p>every shield works on its own, so switch on only what u want. all of it runs right here on ur pc: nothing gets sent anywhere, nothing gets saved about u. if a site acts weird with the bodyguard on (some captchas, banks or video players can), put it on the skip list at the bottom and the bodyguard takes a break there. reload open pages after switching something.</p>
+          <div class="gcards">
+            <div class="gcard">
+              <label class="sw"><input type="checkbox" data-k="fp"><i></i>fingerprint scrambler <em class="wip">wip</em></label>
+              <p class="cap">sites can't recognize ur pc by its hardware.</p>
+              <details><summary>how it works</summary><p>sites can track u without any cookies: they draw a hidden picture, play a silent sound or measure fonts, and ur pc does it in its own unique way. that's ur fingerprint. buffer adds invisible noise to those readouts (different on every page load) and answers hardware questions (graphics card name, cpu cores, ram, battery) with common values, so u look like everyone else. nothing u see or hear changes. some captchas and banks can get suspicious: put them on the skip list below.</p></details>
+            </div>
+            <div class="gcard">
+              <label class="sw"><input type="checkbox" data-k="linkClean"><i></i>link cleaner</label>
+              <p class="cap">tracking tags get cut off links.</p>
+              <details><summary>how it works</summary><p>lots of links carry tags that tell the site who sent u and from where: utm_..., fbclid (facebook), gclid (google ads), msclkid (bing), si= on youtube + spotify shares (says who shared it with who) and many more. buffer removes them right before the page loads, so the site never gets them. the page itself is the same.</p></details>
+            </div>
+            <div class="gcard">
+              <label class="sw"><input type="checkbox" data-k="refTrim"><i></i>referrer trimming</label>
+              <p class="cap">sites only see which site u came from.</p>
+              <details><summary>how it works</summary><p>when u click from one site to another, ur browser tells the new site where u came from (the "referrer"). some sites ask for the full page address, which can include what u searched or read. buffer makes every site send only the site name, never the page.</p></details>
+            </div>
+            <div class="gcard">
+              <label class="sw"><input type="checkbox" data-k="webrtc" data-need="privacy"><i></i>webrtc leak block</label>
+              <p class="cap">ur real ip stays hidden behind a vpn.</p>
+              <details><summary>how it works</summary><p>webrtc is the tech behind video calls in the browser. it can find ur real ip address and hand it to any site, even when ur on a vpn. this keeps webrtc on the same route as the rest of ur traffic. video calls still work. needs the browser's "privacy" permission (asked once). works for the whole browser, the skip list doesn't change it.</p></details>
+            </div>
+            <div class="gcard">
+              <label class="sw"><input type="checkbox" data-k="phish"><i></i>phishing guard</label>
+              <p class="cap">warns u when a fake site wants ur password.</p>
+              <details><summary>how it works</summary><p>fake login pages copy real ones and live on addresses that look almost right. when a page shows a password box, buffer checks the address: one letter off (paypa1.com, rnicrosoft.com), letters from other alphabets that look the same, or a brand name glued onto a stranger's domain (paypal-login.xyz, paypal.com.evil.io). checked right on ur pc against a built-in brand list, nothing is sent anywhere. "i trust this site" silences it for that site. it can't catch every fake: always check the address urself.</p></details>
+            </div>
+            <div class="gcard">
+              <label class="sw"><input type="checkbox" data-k="dlCheck" data-need="downloads"><i></i>download check</label>
+              <p class="cap">risky files wait till u say ok.</p>
+              <details><summary>how it works</summary><p>programs, scripts, shortcuts, disk images, downloads over unencrypted http and files with fake double names (invoice.pdf.exe: only the last ending counts, so that's a program) get paused. a little window shows the name and where it came from: keep or delete. normal files (pictures, pdfs, zips, music...) are left alone. needs the browser's "downloads" permission (asked once).</p></details>
+            </div>
+            <div class="gcard">
+              <label class="sw"><input type="checkbox" data-k="peek"><i></i>link peek</label>
+              <p class="cap">hover anything to see where it really goes.</p>
+              <details><summary>how it works</summary><p>some buttons send u to another site without saying where, or the link is hidden. hover a link or button and a small tag shows the real address. links to other sites get an orange "other site" tag, forms show where they send ur input, unencrypted links say so, and buttons that only run code tell u there's no visible link. it can only show addresses that are already in the page.</p></details>
+            </div>
+          </div>
+          <h3>skip these sites <small>bodyguard takes a break there (captchas, banks, stuff that breaks)</small></h3>
+          <div class="list" data-k="fpSkip" data-ph="e.g. mybank.com"></div>
+        </section>
+
+        <section data-tab="shot">
+          <h2>full page screenshot</h2>
+          <p>the whole page as one picture, top to bottom. not just the part that fits on ur screen. made on ur pc, buffer doesn't keep it.</p>
+          <div class="gcards shotcards">
+            <div class="gcard">
+              <b class="gt">from the popup</b>
+              <div class="fakebtns"><span>📋 screenshot + copy</span><span>⬇ screenshot + download</span></div>
+              <p class="cap"><b>copy</b> puts it in ur clipboard, paste it anywhere with ctrl+v. <b>download</b> saves a png named after the site + time.</p>
+            </div>
+            <div class="gcard">
+              <b class="gt">shortcut</b>
+              <p class="keys" id="shotKey"><kbd class="kk">alt</kbd> + <kbd class="kk">shift</kbd> + <kbd class="kk">p</kbd></p>
+              <p class="cap">takes one right away, then:</p>
+              <div class="chips" data-k="shotMode"><button data-v="copy">📋 copy</button><button data-v="save">⬇ download</button><button data-v="ask">show me first</button></div>
+            </div>
+            <div class="gcard">
+              <b class="gt">good to know</b>
+              <ul class="cap tips">
+                <li>don't scroll while it works, ~half a sec per screen</li>
+                <li>sticky headers + floating buttons show only once</li>
+                <li>super long pages stop at ~30,000 px</li>
+                <li>browser pages + the web store can't be shot (browser rule)</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section data-tab="phone">
+          <h2>send to phone</h2>
+          <p>found something on ur pc and want it on ur phone? no emailing urself, no chat-to-self. scan and it's open.</p>
+          <div class="gcards shotcards">
+            <div class="gcard">
+              <b class="gt">how</b>
+              <p class="cap">open buffer's popup → <b>send to phone</b>. a qr code for the page u're on shows up right away. point ur phone camera at it and tap the link.</p>
+            </div>
+            <div class="gcard">
+              <b class="gt">private</b>
+              <p class="cap">the code is drawn by buffer itself, right in the popup. no qr website, no server, no account. the link only goes from ur screen to ur camera.</p>
+            </div>
+            <div class="gcard">
+              <b class="gt">good to know</b>
+              <ul class="cap tips">
+                <li>works for normal web pages, not browser pages</li>
+                <li>links up to ~650 characters</li>
+                <li>buffer's face sits in the middle, the code still scans fine</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section data-tab="grab">
+          <h2>media grabber</h2>
+          <p>every picture and video on a page in one big grid. pick what u want, buffer saves it. no right-click → save as, fifty times.</p>
+          <div class="gcards shotcards">
+            <div class="gcard">
+              <b class="gt">how</b>
+              <p class="cap">popup → <b>media grabber</b> → <b>grab this page</b>. a new tab opens with everything buffer found. click cards to pick them (or select all), then <b>download</b>.</p>
+            </div>
+            <div class="gcard">
+              <b class="gt">what it finds</b>
+              <ul class="cap tips">
+                <li>pictures (the biggest size the site offers)</li>
+                <li>backgrounds + video thumbnails</li>
+                <li>videos the page plays as a normal file</li>
+                <li>links straight to pictures or videos</li>
+              </ul>
+            </div>
+            <div class="gcard">
+              <b class="gt">good to know</b>
+              <ul class="cap tips">
+                <li>saves to downloads/buffer grabs/(site)/</li>
+                <li>asks for the "downloads" permission once</li>
+                <li>"hide tiny stuff" skips icons + spacers</li>
+                <li>insta, youtube + tiktok stream videos in pieces: those can't be saved</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section data-tab="fx">
+          <h2>cursor fx</h2>
+          <p>trails + click effects on every site. pure decoration, zero use, 100% worth it.</p>
+          <h3>cursor trail</h3>
+          <div class="chips" data-k="trail"><button data-v="off">off</button><button data-v="sparkles">✦ sparkles</button><button data-v="hearts">♥ hearts</button><button data-v="stars">★ stars</button><button data-v="pixels">▪ pixels</button><button data-v="comet">● comet</button><button data-v="bubbles">○ bubbles</button><button data-v="matrix">01 matrix</button><button data-v="snow">❄ snow</button><button data-v="fire">🔥 fire</button></div>
+          <h3>click effect</h3>
+          <div class="chips" data-k="click"><button data-v="off">off</button><button data-v="words">xD words</button><button data-v="comic">POW!</button><button data-v="ripple">◎ ripple</button><button data-v="confetti">🎉 confetti</button><button data-v="hearts">💕 hearts</button><button data-v="boom">💥 boom</button></div>
+          <p>refresh open tabs after changing it.</p>
+        </section>
+
+        <section data-tab="ig">
+          <h2>instagram controls</h2>
+          <label class="sw"><input type="checkbox" data-k="igcontrols"><i></i>on</label>
+          <p>instagram hides the real video player. buffer brings it back: <b>progress bar</b>, <b>fullscreen</b>, <b>speed</b> + <b>picture-in-picture</b> (in the ⋮ menu). videos loop forever. sound stays on instagram's own button. works on instagram + embedded posts on other sites.</p>
+        </section>
+
+        <section data-tab="eat">
+          <h2>page eater</h2>
+          <p>buffer eats annoying stuff off any page. ads, banners, popups, that one sidebar.</p>
+          <ul class="keys">
+            <li><span>start eating</span><kbd id="eatKey">alt+shift+e</kbd></li>
+            <li><span>eat something</span><kbd>hover + click</kbd></li>
+            <li><span>spit the last thing back out</span><kbd>ctrl+z</kbd></li>
+            <li><span>done eating</span><kbd>esc</kbd></li>
+          </ul>
+          <p>or press <b>feed buffer this page</b> in the popup. a refresh brings everything back, nothing is deleted for real.</p>
+        </section>
+
+        <section data-tab="snitch">
+          <h2>tracker snitch</h2>
+          <label class="sw"><input type="checkbox" data-k="snitch"><i></i>tracker count on the buffer icon</label>
+          <p>buffer watches which trackers a page loads (google analytics, facebook pixel, tiktok, hotjar + ~40 more) and snitches: the number shows on the icon, the names in the popup. it only looks, it doesn't block anything. for blocking, get <a href="https://ublockorigin.com/" target="_blank">uBlock Origin</a>.</p>
+        </section>
+
+        <section data-tab="keys">
+          <h2>shortcuts</h2>
+          <div class="kb" id="keys"></div>
+          <button class="go" id="keysGo">change shortcuts</button>
+          <p>browsers only let u change extension shortcuts on their own page, so this button takes u there.</p>
+        </section>
+
+        <section data-tab="stats">
+          <h2>stats</h2>
+          <div class="stats">
+            <div class="tro" data-n="sweptN"><img src="art/s-sweep.webp" alt=""><b>0</b><span>popups swept</span><em></em><i><u></u></i></div>
+            <div class="tro" data-n="napN"><img src="icons/pose-nap.png" alt=""><b>0</b><span>tabs napped</span><em></em><i><u></u></i></div>
+            <div class="tro" data-n="leftN"><img src="art/s-about.webp" alt=""><b>0</b><span>sites wiped on leave</span><em></em><i><u></u></i></div>
+            <div class="tro" data-n="dcN"><img src="art/s-clean.webp" alt=""><b>0</b><span>deep cleans</span><em></em><i><u></u></i></div>
+          </div>
+          <p>counted on ur pc only. never sent anywhere.</p>
+          <button class="mini" id="stReset">reset stats</button>
+        </section>
+
+        <section data-tab="about">
+          <h2>about</h2>
+          <p class="big">buffer <b id="ver"></b></p>
+          <p>ur little helper from <a href="https://patchbayapps.com/chronic" target="_blank">chronic wi-fi</a>.</p>
+          <h3>who made this</h3>
+          <div class="made">
+            <p>buffer was designed and built by the <b>chronic wi-fi team</b>, with the help of <b>claude</b>, an ai.</p>
+            <p><b>the art is ai-made too, for now.</b> chronic wi-fi runs on zero budget and there's no artist on the team, so buffer's pictures came out of an image generator. we're not proud of that part. real art made by real people is the stuff we actually care about.</p>
+            <p><b>so here's the plan:</b> a fan art corner. draw buffer, send it in, and ur art replaces the generated pics, with ur name on it. it's not open yet. keep an eye on chronic wi-fi.</p>
+          </div>
+          <h3>backup</h3>
+          <div class="row btns"><button class="mini" id="exp">⬇ export settings</button><label class="mini">⬆ import settings<input type="file" id="imp" accept=".json" hidden></label><button class="mini danger" id="rst">reset everything</button></div>
+          <p id="bkMsg"></p>
+          <h3>extra permissions</h3>
+          <p>two things buffer only asks for when u first need them. u can take them back here any time.</p>
+          <ul class="perms">
+            <li><span><b>browsing history</b> only to count + wipe it in deep clean</span><button class="mini" data-perm="history"></button></li>
+            <li><span><b>clipboard</b> only to search an image u copied</span><button class="mini" data-perm="clipboardRead"></button></li>
+            <li><span><b>privacy settings</b> only to switch on the webrtc leak block</span><button class="mini" data-perm="privacy"></button></li>
+            <li><span><b>downloads</b> only to pause risky downloads for the download check</span><button class="mini" data-perm="downloads"></button></li>
+          </ul>
+          <h3>privacy policy</h3>
+          <div class="policy">
+            <p><b>short version: buffer collects nothing. no accounts, no analytics, no tracking, no ads, no servers.</b></p>
+            <p><b>what stays on ur pc.</b> ur settings, keep lists, skip lists and stats (popups swept, tabs napped etc.) are saved in ur browser's own extension storage. they never leave it. if u're signed in to ur browser with sync on, ur browser may sync the settings between ur own devices. that's ur browser, not us.</p>
+            <p><b>what buffer reads.</b> to work, buffer looks at the pages u visit, right there in ur browser: the sweeper looks for cookie banners, the snitch looks at which tracker addresses a page loads, tab nap remembers the address + scroll spot of a napping tab. none of it is saved long-term or sent anywhere.</p>
+            <p><b>the one thing that leaves ur pc.</b> when <i>u</i> start an image search, that one image (or its link) is sent to the search engine u picked: <a href="https://policies.google.com/privacy" target="_blank">google lens</a> and/or <a href="https://saucenao.com/" target="_blank">saucenao</a>. their privacy policies apply to that. nothing else goes with it.</p>
+            <p><b>cleaning.</b> the leave cleaner + deep clean delete data from ur own browser. buffer doesn't look at it, copy it or keep it.</p>
+            <p><b>fingerprint scrambler.</b> adds random noise to what sites can read about ur device. nothing is recorded. so it can start instantly, it keeps a tiny on/off marker ("__bfp") in each site's own storage. it says nothing about u.</p>
+            <p><b>privacy shield.</b> the link cleaner + referrer trimming are browser rules that change links and headers before they leave ur pc. the phishing guard compares the site's address against a built-in list of brands, right on ur pc. the download check only looks at the file name + where it came from. link peek reads the link u hover. none of it is saved or sent.</p>
+            <p><b>screenshots.</b> made on ur pc and put in ur clipboard or downloads. buffer doesn't keep them.</p>
+            <p><b>chronic wi-fi.</b> on the chronic wi-fi site only, buffer leaves a tiny "buffer is here" marker so the site can turn off its own workarounds. no data about u is in it.</p>
+            <p>no data is sold or shared, because there's no data. questions: ask on <a href="https://patchbayapps.com/chronic" target="_blank">chronic wi-fi</a>.</p>
+          </div>
+          <h3>buffer approves</h3>
+          <p>other extensions we use + love. not ours, go show them some love:</p>
+          <ul class="approves">
+            <li><a href="https://ublockorigin.com/" target="_blank">uBlock Origin</a> blocks ads + trackers</li>
+            <li><a href="https://returnyoutubedislike.com/" target="_blank">Return YouTube Dislike</a> dislikes are back</li>
+            <li><a href="https://chromewebstore.google.com/detail/volume-master/jghecgabfgfdldnmbfkhmffcabddioke" target="_blank">Volume Master</a> louder than 100%</li>
+            <li><a href="https://darkreader.org/" target="_blank">Dark Reader</a> dark mode for every site</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+<script src="options.js"></script>
+<script src="demos.js"></script>
+</body>

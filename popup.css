@@ -1,0 +1,90 @@
+body{margin:0;width:290px;background:#fff7fe;font:12px "Courier New",monospace;color:#111;padding-bottom:4px}
+header{display:flex;gap:10px;align-items:center;padding:10px;background:#d43fd4;border-bottom:3px solid #000}
+header img{width:56px;height:56px;image-rendering:pixelated;background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #000}
+header b{display:block;font:22px Impact,sans-serif;letter-spacing:1px;color:#ffe14d;text-shadow:2px 2px 0 #000}
+header small{color:#fff}
+
+.snitch{display:flex;align-items:center;gap:6px;width:calc(100% - 24px);margin:8px 12px 0;padding:2px 6px;background:none;border:1px dashed #d43fd4;font:11px "Courier New",monospace;color:#555;cursor:pointer;text-align:left}
+.snitch img{width:22px;height:22px}
+.snitch:hover{background:#fff}
+.snitchlist{margin:4px 12px 0;padding:6px 6px 6px 22px;background:#fff;border:1px solid #000;font-size:11px}
+
+.box{margin:10px 12px 0;background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #000}
+.box summary{display:flex;align-items:center;gap:8px;padding:6px 8px;cursor:pointer;list-style:none;user-select:none}
+.box summary::-webkit-details-marker{display:none}
+.box summary img{width:34px;height:34px;flex:none}
+.box summary span{flex:1}
+.box summary b{display:block}
+.box summary small{color:#666;font-size:11px}
+.box summary::after{content:"+";font:bold 16px monospace;color:#d43fd4}
+.box[open] summary::after{content:"–"}
+.box[open] summary{border-bottom:2px dashed #000;background:#fff0fc}
+.box summary:hover{background:#fff6c7}
+.state{font:normal 10px monospace;padding:0 4px;border:1px solid #999;color:#999}
+.state.on{border-color:#000;background:#d43fd4;color:#fff}
+.in{padding:8px 10px 10px}
+.in>small{display:block;color:#555;margin-top:6px}
+.row{display:flex;gap:6px;align-items:center;cursor:pointer;font-weight:bold}
+.row input{width:16px;height:16px;accent-color:#d43fd4;margin:0}
+
+.fx>b{display:block;margin:2px 0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.chips button,.go{font:11px "Courier New",monospace;background:#fff7fe;border:2px solid #000;padding:2px 6px;cursor:pointer;box-shadow:2px 2px 0 #000}
+.chips button:hover,.go:hover{background:#ffe14d}
+.chips button.on{background:#d43fd4;color:#fff;transform:rotate(-2deg)}
+.go{width:100%;padding:6px;font-weight:bold}
+.try{margin:0;padding:8px;text-align:center;color:#999;border:1px dashed #d43fd4}
+.go+.go{margin-top:6px}
+.in .go{margin-bottom:2px}
+.stat{color:#d43fd4!important;font-weight:bold}
+.num{margin-top:6px;font-weight:normal}.num input{width:56px;height:auto;font:inherit;border:2px solid #000;padding:1px 4px}
+.hint{margin:0 0 6px!important}
+.sep{margin-top:12px!important;padding-top:8px;border-top:2px dashed #000}
+.keep{list-style:none;margin:4px 0;padding:0;max-height:90px;overflow:auto}
+.keep li{display:flex;justify-content:space-between;align-items:center;padding:1px 4px;border-bottom:1px dotted #ccc}
+.keep li button,.mini{font:11px "Courier New",monospace;background:#fff7fe;border:1px solid #000;cursor:pointer;padding:0 5px}
+.keep li button:hover,.mini:hover{background:#ffe14d}
+.keep:empty::before{content:"nothing yet";color:#999}
+#keepBox{margin:8px 0}
+.qc{display:flex;gap:6px}.qc select{flex:1;font:inherit;border:2px solid #000}.qc .go{width:auto}
+.approves{margin:12px 12px 4px;padding:8px;border:2px dashed #d43fd4;background:#fff;font-size:11px}
+.approves b{display:block;font:15px Impact,sans-serif;letter-spacing:1px;color:#d43fd4}
+.approves small{display:block;color:#666;margin-bottom:4px}
+.approves a{color:#111;font-weight:bold}
+.wip{font:bold 9px monospace;font-style:normal;background:#ffe14d;color:#000;border:1px solid #000;padding:0 3px;vertical-align:middle;transform:rotate(-4deg);display:inline-block}
+.dc{list-style:none;margin:6px 0;padding:0}
+.dc li label{display:flex;gap:6px;align-items:center;padding:1px 0;cursor:pointer}
+.dc li input{accent-color:#d43fd4;margin:0}
+.dc li small{color:#999}
+.dc li.out{color:#a00}.dc li em{font-style:normal;font-size:9px;background:#a00;color:#fff;padding:0 3px;margin-left:auto}
+.report{margin-top:6px;padding:6px;background:#effff0;border:1px solid #000;font-size:11px}
+.report b{display:block}.report span{display:block}.report span::before{content:"✓ ";color:#0a0}
+header{position:relative}
+.gear{margin-left:auto;align-self:flex-start;width:44px;height:44px;padding:0;background:#fff7fe;border:2px solid #000;box-shadow:2px 2px 0 #000;cursor:pointer}
+.gear img{width:40px;height:40px;object-fit:contain;transition:transform .2s}
+.gear:hover{background:#ffe14d}.gear:hover img{transform:rotate(-12deg) scale(1.1)}
+.box summary img{object-fit:contain}
+img{-webkit-user-drag:none;user-select:none}
+/* ---- polish: same feel as the settings page ---- */
+body{background:#fff7fe}
+header{padding:10px 12px}
+header b{font-size:26px;text-shadow:3px 3px 0 #000}
+.box{margin:12px 12px 0;border:3px solid #000;box-shadow:4px 4px 0 #000;transition:transform .12s,box-shadow .12s}
+.box:not([open]):hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}
+.box summary{padding:7px 9px;gap:10px}
+.box summary img{width:42px;height:42px;object-fit:contain;transition:transform .15s}
+.box summary:hover img{transform:rotate(-6deg) scale(1.08)}
+.box summary b{font-size:13px}
+.box summary::after{font-size:18px}
+.box[open] summary{border-bottom:3px dashed #000}
+.state{font:bold 10px "Courier New",monospace;border:2px solid #bbb;padding:0 5px}
+.state.on{border-color:#000;box-shadow:2px 2px 0 #000}
+.chips button,.go{border-width:2px;box-shadow:2px 2px 0 #000}
+.go{font-size:12px;padding:7px}
+.go:active,.chips button:active{transform:translate(2px,2px);box-shadow:none}
+.snitch{border:2px dashed #d43fd4;padding:4px 8px}
+.approves{border:3px dashed #d43fd4}
+.gear{display:grid;place-items:center;width:38px;height:38px}
+.gear svg{transition:transform .35s}
+.gear:hover svg{transform:rotate(90deg)}
+.qrbox{text-align:center}.qrbox canvas{width:190px;height:190px;border:3px solid #000;box-shadow:4px 4px 0 #000;margin:4px auto 6px;display:block;background:#fff}

@@ -1,0 +1,18 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>buffer: media grabber</title>
+<link rel="stylesheet" href="grab.css">
+<header>
+  <img src="art/s-grab.webp" alt="">
+  <div><h1>media grabber</h1><small id="src"></small></div>
+</header>
+<div class="bar">
+  <div class="chips" id="kind"><button data-v="all" class="on">all</button><button data-v="img">pictures</button><button data-v="video">videos</button></div>
+  <label><input type="checkbox" id="tiny" checked> hide tiny stuff</label>
+  <span class="sp"></span>
+  <button id="selAll">select all</button><button id="selNone">none</button>
+  <button class="go" id="dl">⬇ download <b id="n">0</b></button>
+</div>
+<p id="msg"></p>
+<main id="grid"></main>
+<script src="grab-page.js"></script>

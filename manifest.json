@@ -1,0 +1,158 @@
+{
+  "manifest_version": 3,
+  "name": "Buffer",
+  "version": "0.6.0",
+  "description": "Little toolbox from Chronic Wi-Fi: popup sweeper, privacy shield, phishing guard, image search, screenshots, tab nap + more",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "alarms",
+    "browsingData",
+    "scripting",
+    "activeTab",
+    "contextMenus",
+    "declarativeNetRequestWithHostAccess",
+    "clipboardWrite"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "features/fp.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "features/fp-gate.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_origin_as_fallback": true
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "all_frames": true,
+      "js": [
+        "features/igcontrols.js"
+      ],
+      "css": [
+        "features/igcontrols.css"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://patchbayapps.com/chronic*",
+        "https://*.patchbayapps.com/chronic*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "features/hello.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "features/cursor.js",
+        "features/eater.js",
+        "features/snitch.js",
+        "features/imgsearch.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "all_frames": true,
+      "js": [
+        "features/sweeper.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "features/phish.js",
+        "features/peek.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "eat": {
+      "suggested_key": {
+        "default": "Alt+Shift+E"
+      },
+      "description": "feed buffer this page (page eater)"
+    },
+    "crop": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "crop something on the page and search it"
+    },
+    "shot": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "full page screenshot"
+    }
+  },
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "art/s-img.webp"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "optional_permissions": [
+    "history",
+    "clipboardRead",
+    "privacy",
+    "downloads"
+  ]
+}
