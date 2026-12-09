@@ -1,0 +1,11 @@
+{
+  "name": "Buffer by Chronic Wi-Fi",
+  "pitch": "A free browser toolbox from Chronic Wi-Fi: popup sweeper, privacy bodyguard, image search, full page screenshots, media grabber and more.",
+  "category": "utilities",
+  "download": "portable",
+  "web_app": "",
+  "signing": "",
+  "icon": "icon.png",
+  "thumbnail": "thumbnail.png",
+  "screenshots": ["1-bodyguard.png", "2-image-search.png", "3-media-grabber.png"]
+}

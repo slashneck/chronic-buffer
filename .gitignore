@@ -11,5 +11,6 @@
 !/icons/
 !/art/
 !/docs/
+!/.patchbay/
 /art/src/
 /icons/buffer-src.png
