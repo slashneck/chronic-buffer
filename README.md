@@ -16,11 +16,13 @@
   <a href="#install">Install</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="#privacy">Privacy</a>
+  &nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://patchbayapps.com/chronic"><b>Chronic Wi-Fi</b></a>
 </p>
 
 <br>
 
-Buffer is a little browser toolbox from Chronic Wi-Fi. Every tool sits in its own box in the popup: open what you need,
+Buffer is a little browser toolbox from [Chronic Wi-Fi](https://patchbayapps.com/chronic). Every tool sits in its own box in the popup: open what you need,
 fold away what you don't. It's free, it has no account, and nothing it does ever leaves your PC.
 
 > **This is the nightly channel.** It has the newest tools first and can break. The stable version comes to the Chrome
