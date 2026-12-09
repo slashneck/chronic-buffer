@@ -2,7 +2,7 @@
   "name": "Buffer by Chronic Wi-Fi",
   "pitch": "A free browser toolbox from Chronic Wi-Fi: popup sweeper, privacy bodyguard, image search, full page screenshots, media grabber and more.",
   "category": "utilities",
-  "download": "portable",
+  "download": "match:buffer-nightly*.zip",
   "web_app": "",
   "signing": "",
   "icon": "icon.png",
