@@ -1,12 +1,12 @@
 name: 🎨 Fan art
-description: Drew Buffer? Send it in. Good ones go on the Chronic Wi-Fi fan art wall, the best might replace Buffer's AI pictures.
+description: Drew Buffer? Send it in. Everything original goes on the Chronic Wi-Fi fan art wall, any skill level.
 title: "Fan art: "
 labels: ["fan art"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for drawing Buffer!! Any style, any skill level. We look at every piece before it goes up, and it's always shown with your name and a link back to you. You keep all rights to your art.
+        Thanks for drawing Buffer!! Any style, any skill level. We only check it's your own art, then it goes up. It's it's always shown with your name and a link back to you. You keep all rights to your art.
   - type: textarea
     id: art
     attributes:
