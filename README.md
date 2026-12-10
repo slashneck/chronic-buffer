@@ -52,6 +52,14 @@ Every tool has its own tab in the settings page with a short demo.
 
 Nightly builds don't update by themselves: download the new zip, replace the folder and hit ↻ on the extensions page.
 
+## Fan art
+
+Buffer's art is AI-made for now: zero budget, no artist on the team. Drew her anyway? We'd love to see it. There's no
+official design sheet: she's a magenta cat, everything else is your version of her. Everything original goes up on the
+[fan art wall on Chronic Wi-Fi](https://patchbayapps.com/chronic#fanart) with your name on it, any skill level. Post it
+wherever you post your art and send the link there, or use the
+[fan art form](https://github.com/slashneck/chronic-buffer/issues/new?template=fanart.yml) here on GitHub.
+
 ## Privacy
 
 Buffer collects nothing. No analytics, no account, no server. Settings live in your browser's own storage. Extra
