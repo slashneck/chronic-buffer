@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for drawing Buffer!! Any style, any skill level. We only check it's your own art, then it goes up. It's it's always shown with your name and a link back to you. You keep all rights to your art.
+        Thanks for drawing Buffer!! Any style, any skill level. We only check it's your own art, then it goes up. It's always shown with your name and a link back to you. You keep all rights to your art.
   - type: textarea
     id: art
     attributes:
