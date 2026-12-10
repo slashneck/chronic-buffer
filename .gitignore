@@ -3,6 +3,7 @@
 !/.gitignore
 !/LICENSE
 !/README.md
+!/PRIVACY.md
 !/manifest.json
 !/*.js
 !/*.html
