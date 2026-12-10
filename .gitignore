@@ -12,5 +12,6 @@
 !/art/
 !/docs/
 !/.patchbay/
+!/.github/
 /art/src/
 /icons/buffer-src.png
