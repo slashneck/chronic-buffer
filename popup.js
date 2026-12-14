@@ -109,6 +109,8 @@ document.getElementById("qcGo").onclick = async () => {
 // ---------- tab nap time ----------
 document.getElementById("napNow").onclick = async () => { const r = await chrome.runtime.sendMessage({ napNow: 1 });
   document.getElementById("napNow").textContent = r?.n ? `💤 ${r.n} tab${r.n > 1 ? "s" : ""} asleep` : "nothing to put to sleep"; };
+document.getElementById("wakeAll").onclick = async () => { const r = await chrome.runtime.sendMessage({ wakeAll: 1 });
+  document.getElementById("wakeAll").textContent = r?.n ? `☀️ ${r.n} tab${r.n > 1 ? "s" : ""} awake, timers reset` : "nobody's asleep. timers reset"; };
 chrome.storage.sync.get({ napMin: 15 }, c => { const i = document.getElementById("napMin"); i.value = c.napMin;
   i.onchange = () => { const v = Math.min(1440, Math.max(1, Math.round(+i.value) || 15)); i.value = v; chrome.storage.sync.set({ napMin: v }); }; });
 

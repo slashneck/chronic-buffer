@@ -20,6 +20,7 @@ chrome.runtime.onMessage.addListener((m, s, reply) => {
   if (m?.cropDone && s.tab) cropShot(s.tab, m.cropDone, m.dpr);
   if (m?.cleanNow) { cleanCurrent().then(reply); return true; }
   if (m?.napNow) { napAll().then(reply); return true; }
+  if (m?.wakeAll) { wakeAll().then(reply); return true; }
   if (m?.quickClean) { quickClean(m.quickClean).then(reply); return true; }
 });
 
@@ -102,6 +103,18 @@ async function napAll(){ // popup button: every tab except the one ur on goes to
   let n = 0; const { napSkip } = await get();
   for (const t of await chrome.tabs.query({})) if (!t.active && !asleep(t) && !t.audible && !t.pinned && http(t.url) && !skipNap(t.url, napSkip)) { try { await nap(t); n++; } catch {} }
   return { n };
+}
+
+async function wakeAll(){ // popup button: every napping tab comes back, and every tab's nap timer starts over
+  const tabs = await chrome.tabs.query({}), s = await seen(), now = Date.now();
+  for (const t of tabs) s[t.id] = now;
+  await chrome.storage.session.set({ seen: s }); // timers first, so the minute check can't nap them right again
+  const zz = tabs.filter(asleep);
+  chrome.runtime.sendMessage({ wakeUp: 1 }).catch(() => {}); // sleep pages wake themselves (keeps the back button clean)
+  for (const t of zz) if (t.discarded) { // unloaded by the browser: nobody's home to hear it
+    const u = new URL(t.url).searchParams.get("u"); if (u && http(u)) chrome.tabs.update(t.id, { url: u }).catch(() => {});
+  }
+  return { n: zz.length };
 }
 
 // ---------- leave cleaner ----------

@@ -4,6 +4,7 @@ document.title = "💤 " + title;
 document.getElementById("t").textContent = title;
 const wake = () => { if (/^https?:/.test(url)) location.replace(url); };
 document.getElementById("wake").onclick = wake;
+chrome.runtime.onMessage.addListener(m => { if (m.wakeUp) wake(); }); // "wake all tabs" in the popup
 addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") wake(); });
 
 // extra twinkles in the sky part of the picture (top ~45%), never on the cat

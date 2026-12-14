@@ -51,12 +51,25 @@
   // instagram's own sound button + its volume slider live in the bottom-right corner. that corner stays instagram's.
   const CORNER_W = 64, CORNER_H = 170;
   const inCorner = (v, x, y) => { const r = v.getBoundingClientRect(); return x > r.right - CORNER_W && y > r.bottom - CORNER_H; };
+  // links + buttons instagram draws on top of the video (on reels: the name, caption, audio, follow) stay instagram's.
+  // found by position, because the layers they sit in may already be click-through.
+  const CLICKY = 'a[href], button, [role="button"], [role="link"]';
+  const linkAt = (v, x, y) => [...postBox(v).querySelectorAll(CLICKY)].find(el => {
+    if (el.contains(v) || el === v) return false;
+    const r = el.getBoundingClientRect(), vr = v.getBoundingClientRect();
+    // a "button" covering most of the video is instagram's tap-to-pause layer, not a link
+    if (r.width * r.height > vr.width * vr.height * 0.4) return false;
+    return r.width > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+  });
+  // hand the spot back to instagram: undo click-through + drop the video below its layers again
+  const giveBack = v => { (v._bufPassed || new Set()).forEach(el => el.classList.remove("buf-pass")); v.classList.add("buf-down"); };
   // 1) whatever instagram stacks on top of a video gets click-through while the mouse is over it, except in that corner
   addEventListener("pointermove", e => {
     if (!cfg.igcontrols) return;
     const v = videoAt(e.clientX, e.clientY); if (!v) return;
     const passed = v._bufPassed || (v._bufPassed = new Set());
-    if (inCorner(v, e.clientX, e.clientY)) { passed.forEach(el => el.classList.remove("buf-pass")); return; }
+    if (inCorner(v, e.clientX, e.clientY) || linkAt(v, e.clientX, e.clientY)) return giveBack(v);
+    v.classList.remove("buf-down");
     passed.forEach(el => el.classList.add("buf-pass"));
     const box = postBox(v);
     for (const el of document.elementsFromPoint(e.clientX, e.clientY)) {
@@ -70,7 +83,7 @@
       if (!cfg.igcontrols) return;
       const pt = e.changedTouches ? e.changedTouches[0] : e;
       const v = e.target.closest?.("video.buf-v") || videoAt(pt.clientX, pt.clientY);
-      if (v && inZone(v, pt.clientY) && !inCorner(v, pt.clientX, pt.clientY)) { gesture = Date.now(); e.stopImmediatePropagation(); }
+      if (v && inZone(v, pt.clientY) && !inCorner(v, pt.clientX, pt.clientY) && !v.classList.contains("buf-down")) { gesture = Date.now(); e.stopImmediatePropagation(); }
     }, true);
   }
 
